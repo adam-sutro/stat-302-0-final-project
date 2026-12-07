@@ -1,0 +1,57 @@
+---
+title: "Data Memo"
+subtitle: |
+  | Final Project 
+  | Data Visualization (STAT 302)
+author: "Adam Sutro"
+pagetitle: "Data Memo Adam Sutro"
+bibliography: references.bib
+date: today
+
+format:
+  html:
+    toc: true
+    toc-location: left
+    embed-resources: true
+    link-external-newwindow: true
+    fig-dpi: 300
+
+execute:
+  warning: false
+
+from: markdown+emoji 
+reference-location: margin
+citation-location: margin
+---
+
+## Data source
+
+I'm planning to use data on college football from CollegeFootballData.com, a college football statistics platform overseen by Rad Sports Analytics. [@cfbd2026] With a free API key, I gain access to the site's CFB Data Exporter, which provides categories of .csv datasets such as betting, coaching, drives and passing information. [@cfbexporter]
+
+## Why this data
+
+I am a massive college football fan, and the biggest question currently facing the college football world is this: How does the College Football Playoff Committee determine which teams get selected to the College Football Playoff (the end-of-season tournament whose winer is crowned the national champion). Furthermore, there are figures throughout national media calling for the committee to provide the public with a better explanation of its selection criteria -- see the example article in my citation. [@committee_critique]
+
+Considering this subject of national debate, I want to use data about college football teams to determine what criteria the committee has used in past seasons to create its rankings. I would be answering the question of what factors *actually* play the biggest role in a team's CFP resume, while also determining if some criterion are valued more for teams in particular conferences while not as much in other conferences.
+
+## Visualization plan
+
+My initial plan is to build an app with two features:
+
+1) A summary page with visualizations that show how different criterion have historically correlated with a team's final ranking in the College Football Playoff rankings.
+
+I have not yet decided what I want these visualizations to look like.
+
+2) A season explorer dashboard that allows users to pick a season and a criterion. The app will show a chart that compares teams' rankings in that particular criterion to their CFP ranking at the end of the season. Part of this comparison could be a Spearman rank correlation between the criterion ranking and the committee's final ranking.
+
+In order to do this, I will need to compute each criterion for the committee's top 12 teams and rank the teams on each criterion. Then for every season and criterion I will need to calculate the Spearman rank correlation between the criterion's ranking and the committee's ranking.
+
+## Initial data issues
+
+Some of the data I need, such as ESPN's FPI team ratings, can't be downloaded all at once. The source has to be searched by team and year, so collecting ratings for about 12 teams across 10 or so seasons for many different statistical categories could mean hundreds of separate lookups. I need to find a way to simplify this process... hopefully by finding the dataset that includes data for all teams in a particular season, rather than individual datasets with information about a *particular* team in a *particular* season.
+
+## Misc
+
+I think an important disclaimer about this project is that the College Football Playoff Committee doesn't publish a formula for its rankings. Its protocol names key components in its decision making, but doesn't provide an official list of criteria. Because of this, the criteria in this project (for e.g., strenght of schedule, quality wins, team rating metrics, etc.) will be in part my own choices, chosen because they follow the factors the commmitte says it considers.
+
+The metrics are also proxies. For example, the committee's strength of schedule calculation is proprietary, so I use a standard stand-in such as opponents' winning percentage. The results of this project describe how closely the committee's final rankings match each criterion. They don't show that the committee relied on that criterion, and some criteria overlap enough that I can't separate their effects.
